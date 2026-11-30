@@ -291,7 +291,7 @@ body.edit-mode-active {
 }
 #katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggleBtn"],
 #katalog .cat-slide > div.cat-card-selected button[id$="CategoryToggleBtn"] {
-  background-color: #15803D !important;
+  background-color: #0D2554 !important;
   color: #FFFFFF !important;
   border-color: #166534 !important;
   box-shadow: 0 8px 18px -4px rgba(21, 128, 61, 0.45) !important;
@@ -395,14 +395,14 @@ main section:not(#beranda) p {
 .text-rose-600,
 .text-rose-700,
 .text-rose-800 {
-  color: #15803D !important;
+  color: #0D2554 !important;
 }
 #beranda .text-\[\#D9231E\],
 footer .text-\[\#D9231E\],
 #modalMachineBadge,
 .text-\[\#FF4D47\],
 .text-rose-200 {
-  color: #86EFAC !important;
+  color: #E2E8F0 !important;
 }
 /* Navy for section kickers and labels that previously used red */
 section [data-i18n$="_kicker"],
@@ -466,7 +466,7 @@ span.text-\[\#D9231E\].tracking-widest {
 }
 #machineModalBody .text-\[\#D9231E\],
 #industrySampleModal .text-\[\#D9231E\] {
-  color: #15803D !important;
+  color: #0D2554 !important;
 }
 #machineModal .modal-tab-btn {
   font-size: 13.8px !important;
@@ -623,7 +623,7 @@ span.text-\[\#D9231E\].tracking-widest {
 #machineModalBody span.bg-emerald-100,
 #industrySampleModal span.bg-emerald-50,
 #industrySampleModal span.bg-emerald-100 {
-  background-color: #15803D !important;
+  background-color: #0D2554 !important;
   color: #FFFFFF !important;
   border-color: #166534 !important;
 }
@@ -631,11 +631,10 @@ span.text-\[\#D9231E\].tracking-widest {
 #machineModalBody .bg-emerald-500,
 #industrySampleModal .bg-emerald-600,
 #industrySampleModal .bg-emerald-500 {
-  background-color: #15803D !important;
+  background-color: #0D2554 !important;
   color: #FFFFFF !important;
 }
 /* Center all spec KPI boxes & table cells inside modals */
-#machineModalBody .grid > div,
 #machineModalBody table th,
 #machineModalBody table td,
 #industrySampleModal table th,
@@ -664,7 +663,7 @@ main section#katalog .cat-grid-slide.cat-card-selected span[data-i18n$="_models_
   color: #FFFFFF !important;
 }
 main section#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggleBtn"] {
-  background-color: #15803D !important;
+  background-color: #0D2554 !important;
   color: #FFFFFF !important;
 }
 
@@ -803,4 +802,127 @@ main section#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggl
 #katalog .rb-slide span.bg-\[\#D9231E\] {
   background-color: #0D2554 !important;
   color: #FFFFFF !important;
+}
+
+
+/* === V37_POPUP_ALIGNMENT_AND_NAVY_GREEN_CLEANUP === */
+
+/* 1. MODAL HEADER: CLEAN LEFT ALIGNMENT, PROPER PADDING, ZERO CLIPPING */
+#machineModal > div > div:first-child {
+  padding-left: 1.75rem !important;
+  padding-right: 1.75rem !important;
+}
+#modalMachineBadge {
+  text-align: left !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em !important;
+  color: #4ADE80 !important;
+  display: block !important;
+}
+#modalMachineTitle {
+  text-align: left !important;
+  font-size: 1.55rem !important;
+  line-height: 1.25 !important;
+  color: #FFFFFF !important;
+  margin-top: 0.2rem !important;
+}
+
+/* 2. MODAL CONTENT CARDS & BULLET LISTS: STRICTLY LEFT-ALIGNED & CLEAN */
+#machineModalBody .grid > div {
+  text-align: left !important;
+}
+#machineModalBody ul,
+#machineModalBody li,
+#machineModalBody li span,
+#machineModalBody p {
+  text-align: left !important;
+}
+#machineModalBody ul li {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 0.55rem !important;
+}
+/* Keep ONLY table headers/cells and explicit .text-center hero image captions centered */
+#machineModalBody table th,
+#machineModalBody table td,
+#industrySampleModal table th,
+#industrySampleModal table td {
+  text-align: center !important;
+}
+#machineModalBody table td:first-child {
+  text-align: left !important;
+  font-weight: 700 !important;
+  color: #0D2554 !important;
+}
+#machineModalBody .text-center {
+  text-align: center !important;
+}
+
+/* 3. REMOVE ALL REMAINING RED / PINK BORDERS, TINTS & BUTTONS INSIDE MODALS */
+#machineModal .border-\[\#D9231E\],
+#machineModal .border-l-4.border-\[\#D9231E\] {
+  border-color: #16A34A !important;
+}
+#machineModal .bg-red-50,
+#machineModal .bg-red-50\/90,
+#machineModal .bg-red-50\/40,
+#machineModal .bg-rose-50 {
+  background-color: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+#machineModal .border-red-200,
+#machineModal .border-red-300,
+#machineModal .border-rose-200,
+#machineModal .border-rose-300 {
+  border-color: #CBD5E1 !important;
+}
+/* Modal footer primary CTA button -> Corporate Green instead of Red */
+#machineModal button.bg-\[\#D9231E\],
+#machineModal a.bg-\[\#D9231E\] {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+  border-color: #166534 !important;
+}
+#machineModal button.bg-\[\#D9231E\]:hover,
+#machineModal a.bg-\[\#D9231E\]:hover {
+  background-color: #166534 !important;
+}
+#machineModalBody .rounded-2xl.bg-emerald-50\/85,
+#machineModalBody .rounded-2xl.bg-emerald-50 {
+  background-color: #F0FDF4 !important;
+  border: 1.5px solid #86EFAC !important;
+}
+
+
+/* === V36_NO_NEON_EXECUTIVE_PALETTE === */
+/* Zero neon green inside machine & industry pop-ups */
+#machineModal header,
+#machineModal .bg-\[\#0D2554\] #modalMachineBadge,
+#modalMachineBadge {
+  color: #E2E8F0 !important;
+}
+#machineModalBody .text-emerald-200,
+#machineModalBody .text-emerald-300,
+#machineModalBody .text-emerald-400,
+#machineModalBody .text-emerald-500,
+#machineModalBody .text-emerald-600,
+#machineModalBody .text-emerald-700,
+#machineModalBody .text-green-500,
+#machineModalBody .text-green-600,
+#machineModalBody .text-\[\#15803D\],
+#industrySampleModal .text-emerald-300,
+#industrySampleModal .text-emerald-400,
+#industrySampleModal .text-emerald-500,
+#industrySampleModal .text-emerald-600,
+#industrySampleModal .text-emerald-700,
+#industrySampleModal .text-\[\#15803D\] {
+  color: #0D2554 !important;
+}
+/* Deep corporate forest green (non-neon) only for positive status pills on light backgrounds */
+#machineModalBody .bg-emerald-50,
+#machineModalBody .bg-green-50 {
+  background-color: #F0FDF4 !important;
+  color: #14532D !important;
+  border-color: #CBD5E1 !important;
 }
