@@ -233,3 +233,574 @@ footer {
   background-position: 62% 72% !important;
   background-size: cover !important;
 }
+
+
+/* === V35_FINAL_EXECUTIVE_POLISH === */
+
+/* 1. AUTO-SCALE 90% ON DESKTOP & CLEAN DESKTOP MODE ON MOBILE */
+@media (min-width: 1024px) {
+  html:not(.fuji-mobile-desktop) {
+    zoom: 0.9;
+  }
+}
+html, body {
+  min-width: 1360px;
+}
+
+/* 2. HIDE ALL EDITING FEATURES COMPLETELY (PRODUCTION MODE) */
+#editorToolbar,
+#toggleEditModeBtn,
+#openSalesProfileBtn,
+#editSalesInlineBtn,
+#toggleModalEditBtn,
+#modalEditBar,
+#ismEditBtn,
+#salesModal,
+[data-i18n="btn_edit_mode"],
+[data-i18n="btn_upload_logo"],
+[data-i18n="btn_edit_sales"],
+[data-i18n="modal_edit_btn"],
+label:has(input[type="file"]) {
+  display: none !important;
+}
+body.edit-mode-active {
+  padding-top: 0 !important;
+}
+
+/* 3. FIX ACTIVE CATEGORY CARD BACKGROUND -> SOLID NAVY WITH CRISP WHITE TEXT */
+#katalog .cat-grid-slide.cat-card-selected,
+#katalog .cat-slide > div.cat-card-selected,
+#katalog [data-cat-card].cat-card-selected {
+  background: #0D2554 !important;
+  border: 2px solid #15803D !important;
+  box-shadow: 0 18px 36px -12px rgba(13, 37, 84, 0.42) !important;
+}
+#katalog .cat-grid-slide.cat-card-selected h3,
+#katalog .cat-slide > div.cat-card-selected h3 {
+  color: #FFFFFF !important;
+}
+#katalog .cat-grid-slide.cat-card-selected p,
+#katalog .cat-slide > div.cat-card-selected p {
+  color: #E2E8F0 !important;
+}
+#katalog .cat-grid-slide.cat-card-selected span[data-i18n$="_models_badge"],
+#katalog .cat-slide > div.cat-card-selected span[data-i18n$="_models_badge"] {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggleBtn"],
+#katalog .cat-slide > div.cat-card-selected button[id$="CategoryToggleBtn"] {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  border-color: #166534 !important;
+  box-shadow: 0 8px 18px -4px rgba(21, 128, 61, 0.45) !important;
+}
+#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggleBtn"]:hover {
+  background-color: #166534 !important;
+}
+
+/* 4. GLOBAL TYPOGRAPHY SCALE (SLIGHTLY LARGER, FITS WIDGETS & TOOLBARS CLEANLY) */
+header.glass-nav nav a {
+  font-size: 14.5px !important;
+  padding: 0.52rem 1.1rem !important;
+}
+main section:not(#beranda) h2 {
+  font-size: clamp(1.75rem, 2.2vw, 2.15rem) !important;
+  line-height: 1.24 !important;
+}
+main section:not(#beranda) p {
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+/* Category selector cards typography */
+#katalog .cat-grid-slide h3 {
+  font-size: 1.22rem !important;
+  line-height: 1.28 !important;
+}
+#katalog .cat-grid-slide p {
+  font-size: 13.8px !important;
+  line-height: 1.56 !important;
+  text-align: justify !important;
+}
+#katalog .cat-grid-slide span[data-i18n$="_models_badge"] {
+  font-size: 12px !important;
+}
+#katalog .cat-grid-slide button[id$="CategoryToggleBtn"] {
+  font-size: 13.5px !important;
+  padding: 0.62rem 1.1rem !important;
+}
+
+/* 5. ALL MACHINE CATALOG CARDS: PROPORTIONAL FONT SIZE & CENTERED SPECS */
+#katalog [data-category-panel] h3 {
+  font-size: 1.38rem !important;
+  line-height: 1.28 !important;
+  text-align: center !important;
+  color: #0D2554 !important;
+}
+#katalog [data-category-panel] p[data-i18n^="card_"],
+#katalog [data-category-panel] p.leading-relaxed {
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  text-align: justify !important;
+  color: #334155 !important;
+}
+#katalog [data-category-panel] span[data-i18n^="pt_"],
+#katalog [data-category-panel] span[data-i18n="lbl_prod_types"],
+#katalog [data-category-panel] span[data-i18n="lbl_prod_type"] {
+  font-size: 12.5px !important;
+}
+/* Center ALL 3-column KPI/spec boxes across all 8 categories & 50+ models */
+#katalog [data-category-panel] .grid.grid-cols-3 > div,
+#katalog [data-category-panel] .grid.grid-cols-2 > div,
+#katalog [data-category-panel] .bg-white\/90.rounded-xl,
+#katalog [data-category-panel] .bg-slate-50.rounded-xl {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0.72rem 0.6rem !important;
+  min-height: 68px !important;
+}
+#katalog [data-category-panel] .grid.grid-cols-3 > div > div:first-child,
+#katalog [data-category-panel] .grid.grid-cols-2 > div > div:first-child {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  width: 100% !important;
+  color: #475569 !important;
+  letter-spacing: 0.03em !important;
+}
+#katalog [data-category-panel] .grid.grid-cols-3 > div > div:last-child,
+#katalog [data-category-panel] .grid.grid-cols-2 > div > div:last-child {
+  font-size: 13.8px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  width: 100% !important;
+  line-height: 1.32 !important;
+  margin-top: 0.22rem !important;
+}
+#katalog [data-category-panel] button {
+  font-size: 13.5px !important;
+}
+
+/* 6. REPLACE ALL RED TEXT WITH NAVY OR CORPORATE GREEN */
+.text-\[\#D9231E\],
+.text-red-600,
+.text-red-700,
+.text-red-800,
+.text-red-900,
+.text-rose-600,
+.text-rose-700,
+.text-rose-800 {
+  color: #15803D !important;
+}
+#beranda .text-\[\#D9231E\],
+footer .text-\[\#D9231E\],
+#modalMachineBadge,
+.text-\[\#FF4D47\],
+.text-rose-200 {
+  color: #86EFAC !important;
+}
+/* Navy for section kickers and labels that previously used red */
+section [data-i18n$="_kicker"],
+.text-\[\#D9231E\].uppercase,
+span.text-\[\#D9231E\].tracking-widest {
+  color: #0D2554 !important;
+}
+/* Badge backgrounds that used red -> navy or corporate green */
+#katalog [data-category-panel] span.bg-\[\#D9231E\],
+#katalog [data-category-panel] .bg-red-50 {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+}
+#katalog [data-category-panel] .bg-red-50.text-\[\#D9231E\],
+#katalog [data-category-panel] .bg-rose-50 {
+  background-color: #ECFDF5 !important;
+  color: #166534 !important;
+  border-color: #BBF7D0 !important;
+}
+
+/* 7. POP-UP MODAL TYPOGRAPHY, CENTERING, AND NAVY/GREEN PALETTE */
+#machineModal h2,
+#machineModal h3,
+#industrySampleModal h2,
+#industrySampleModal h3 {
+  font-size: 1.32rem !important;
+  line-height: 1.3 !important;
+}
+#machineModalBody p,
+#machineModalBody li,
+#industrySampleModal p,
+#industrySampleModal li {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+#machineModalBody table,
+#industrySampleModal table {
+  width: 100% !important;
+  font-size: 13.8px !important;
+}
+#machineModalBody table th,
+#industrySampleModal table th {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 0.72rem 0.85rem !important;
+  text-align: center !important;
+}
+#machineModalBody table td,
+#industrySampleModal table td {
+  font-size: 13.8px !important;
+  padding: 0.68rem 0.85rem !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  color: #1E293B !important;
+}
+#machineModalBody table td:first-child {
+  font-weight: 700 !important;
+  color: #0D2554 !important;
+}
+#machineModalBody .text-\[\#D9231E\],
+#industrySampleModal .text-\[\#D9231E\] {
+  color: #15803D !important;
+}
+#machineModal .modal-tab-btn {
+  font-size: 13.8px !important;
+  padding: 0.62rem 1.1rem !important;
+}
+#machineModal .modal-tab-btn.active,
+#machineModal button[data-tab].bg-\[\#D9231E\] {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+}
+
+/* 8. FAQ, FORM & SIMULATOR READABILITY */
+#faq summary {
+  font-size: 15.5px !important;
+  line-height: 1.45 !important;
+}
+#faq details p {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+#penawaran label,
+#tim-kunjungan label {
+  font-size: 14px !important;
+}
+#penawaran input,
+#penawaran select,
+#penawaran textarea,
+#tim-kunjungan input,
+#tim-kunjungan select,
+#tim-kunjungan textarea {
+  font-size: 14.5px !important;
+}
+
+
+/* === V36_LAYOUT_POPUP_ARROW_FIX === */
+
+/* 1. PREVENT CARD CLIPPING & MAKE MACHINE IMAGE FRAMES UNIFORM AND SYMMETRIC */
+#katalog .carousel-track {
+  display: flex !important;
+  align-items: stretch !important;
+  will-change: transform;
+}
+#katalog [data-category-panel] .shrink-0 {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#katalog [data-category-panel] .shrink-0 .rounded-2xl.overflow-hidden.bg-white {
+  width: 100% !important;
+  height: 210px !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: none !important;
+}
+#katalog [data-category-panel] .shrink-0 .rounded-2xl.overflow-hidden.bg-white img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 188px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+  display: block !important;
+}
+
+/* Replace any remaining red top-left badges on machine cards with solid Navy */
+#katalog [data-category-panel] .bg-\[\#D9231E\],
+#katalog [data-category-panel] span.bg-\[\#D9231E\] {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+}
+
+/* 2. PRECISION CENTERING FOR MACHINE TITLES, PRODUCT TAGS & ALL SPEC BOXES */
+#katalog [data-category-panel] h3 {
+  text-align: center !important;
+  width: 100% !important;
+}
+#katalog [data-category-panel] .flex.flex-wrap.items-center.gap-1\.5,
+#katalog [data-category-panel] .flex.flex-wrap.items-center.gap-2 {
+  justify-content: center !important;
+  text-align: center !important;
+}
+#katalog [data-category-panel] .grid.grid-cols-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.65rem !important;
+  width: 100% !important;
+}
+#katalog [data-category-panel] .grid.grid-cols-3 > div,
+#katalog [data-category-panel] .grid.grid-cols-2 > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0.75rem 0.55rem !important;
+  min-height: 70px !important;
+  background: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+}
+#katalog [data-category-panel] .grid.grid-cols-3 > div > *,
+#katalog [data-category-panel] .grid.grid-cols-2 > div > * {
+  text-align: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 3. POP-UP MODALS: SOLID CRISP STANDARD GREEN (NO WASHED-OUT GLASS GREEN) */
+#machineModal > div,
+#industrySampleModal > div {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#machineModal .border-b-4.border-\[\#D9231E\] {
+  border-bottom-color: #16A34A !important;
+}
+#modalMachineBadge {
+  color: #4ADE80 !important;
+  font-weight: 800 !important;
+}
+#machineModalBody .bg-emerald-50,
+#machineModalBody .bg-emerald-50\/40,
+#machineModalBody .bg-emerald-50\/90,
+#machineModalBody .bg-emerald-100,
+#industrySampleModal .bg-emerald-50,
+#industrySampleModal .bg-emerald-50\/40,
+#industrySampleModal .bg-emerald-50\/90,
+#industrySampleModal .bg-emerald-100 {
+  background-color: #DCFCE7 !important;
+  border: 1.5px solid #16A34A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#machineModalBody .text-emerald-700,
+#machineModalBody .text-emerald-800,
+#machineModalBody .text-emerald-900,
+#machineModalBody .text-emerald-600,
+#machineModalBody .text-\[\#15803D\],
+#industrySampleModal .text-emerald-700,
+#industrySampleModal .text-emerald-800,
+#industrySampleModal .text-emerald-900,
+#industrySampleModal .text-emerald-600,
+#industrySampleModal .text-\[\#15803D\] {
+  color: #14532D !important;
+  font-weight: 700 !important;
+}
+#machineModalBody span.bg-emerald-50,
+#machineModalBody span.bg-emerald-100,
+#industrySampleModal span.bg-emerald-50,
+#industrySampleModal span.bg-emerald-100 {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  border-color: #166534 !important;
+}
+#machineModalBody .bg-emerald-600,
+#machineModalBody .bg-emerald-500,
+#industrySampleModal .bg-emerald-600,
+#industrySampleModal .bg-emerald-500 {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+/* Center all spec KPI boxes & table cells inside modals */
+#machineModalBody .grid > div,
+#machineModalBody table th,
+#machineModalBody table td,
+#industrySampleModal table th,
+#industrySampleModal table td {
+  text-align: center !important;
+}
+
+
+/* === V36_ALL_CATALOG_SLIDES_CENTER_FIX === */
+
+/* Unbeatable specificity for selected category card -> solid Navy with crisp White text */
+main section#katalog .cat-grid-slide.cat-card-selected,
+main section#katalog .cat-grid-slide.cat-card-selected.glass-card {
+  background: #0D2554 !important;
+  border: 2.5px solid #15803D !important;
+  box-shadow: 0 18px 36px -12px rgba(13, 37, 84, 0.45) !important;
+}
+main section#katalog .cat-grid-slide.cat-card-selected h3 {
+  color: #FFFFFF !important;
+}
+main section#katalog .cat-grid-slide.cat-card-selected p {
+  color: #E2E8F0 !important;
+}
+main section#katalog .cat-grid-slide.cat-card-selected span[data-i18n$="_models_badge"] {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+main section#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggleBtn"] {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+
+/* ALL 50 Machine Cards across all 8 categories: Title, Description, Tags, and 100% Centered KPI/Spec Boxes */
+#katalog .cat-slide h3,
+#katalog .vp-slide h3,
+#katalog .cp-slide h3,
+#katalog .ct-slide h3,
+#katalog .sf-slide h3,
+#katalog .if-slide h3,
+#katalog .ot-slide h3,
+#katalog .rb-slide h3 {
+  font-size: 1.38rem !important;
+  line-height: 1.28 !important;
+  text-align: center !important;
+  color: #0D2554 !important;
+}
+
+#katalog .cat-slide p,
+#katalog .vp-slide p,
+#katalog .cp-slide p,
+#katalog .ct-slide p,
+#katalog .sf-slide p,
+#katalog .if-slide p,
+#katalog .ot-slide p,
+#katalog .rb-slide p {
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  text-align: justify !important;
+  color: #334155 !important;
+}
+
+/* Product type tags centered & slightly larger */
+#katalog .cat-slide span[data-i18n^="pt_"],
+#katalog .vp-slide span[data-i18n^="pt_"],
+#katalog .cp-slide span[data-i18n^="pt_"],
+#katalog .ct-slide span[data-i18n^="pt_"],
+#katalog .sf-slide span[data-i18n^="pt_"],
+#katalog .if-slide span[data-i18n^="pt_"],
+#katalog .ot-slide span[data-i18n^="pt_"],
+#katalog .rb-slide span[data-i18n^="pt_"],
+#katalog .cat-slide span[data-i18n="lbl_prod_types"],
+#katalog .vp-slide span[data-i18n="lbl_prod_type"],
+#katalog .cp-slide span[data-i18n="lbl_prod_type"],
+#katalog .ct-slide span[data-i18n="lbl_prod_type"],
+#katalog .sf-slide span[data-i18n="lbl_prod_type"],
+#katalog .if-slide span[data-i18n="lbl_prod_type"],
+#katalog .ot-slide span[data-i18n="lbl_prod_type"],
+#katalog .rb-slide span[data-i18n="lbl_prod_type"] {
+  font-size: 12.5px !important;
+}
+
+/* KPI / Spec Grid Boxes (Kapasitas, Lebar Film, Dimensi, Tinggi, Pitch, End-Seal, etc.) -> 100% CENTERED */
+#katalog .cat-slide .grid.grid-cols-3 > div,
+#katalog .vp-slide .grid.grid-cols-3 > div,
+#katalog .cp-slide .grid.grid-cols-3 > div,
+#katalog .ct-slide .grid.grid-cols-3 > div,
+#katalog .sf-slide .grid.grid-cols-3 > div,
+#katalog .if-slide .grid.grid-cols-3 > div,
+#katalog .ot-slide .grid.grid-cols-3 > div,
+#katalog .rb-slide .grid.grid-cols-3 > div,
+#katalog .cat-slide .grid.grid-cols-2 > div,
+#katalog .vp-slide .grid.grid-cols-2 > div,
+#katalog .cp-slide .grid.grid-cols-2 > div,
+#katalog .ct-slide .grid.grid-cols-2 > div,
+#katalog .sf-slide .grid.grid-cols-2 > div,
+#katalog .if-slide .grid.grid-cols-2 > div,
+#katalog .ot-slide .grid.grid-cols-2 > div,
+#katalog .rb-slide .grid.grid-cols-2 > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0.72rem 0.6rem !important;
+  min-height: 70px !important;
+}
+
+#katalog .cat-slide .grid.grid-cols-3 > div > div,
+#katalog .vp-slide .grid.grid-cols-3 > div > div,
+#katalog .cp-slide .grid.grid-cols-3 > div > div,
+#katalog .ct-slide .grid.grid-cols-3 > div > div,
+#katalog .sf-slide .grid.grid-cols-3 > div > div,
+#katalog .if-slide .grid.grid-cols-3 > div > div,
+#katalog .ot-slide .grid.grid-cols-3 > div > div,
+#katalog .rb-slide .grid.grid-cols-3 > div > div,
+#katalog .cat-slide .grid.grid-cols-2 > div > div,
+#katalog .vp-slide .grid.grid-cols-2 > div > div,
+#katalog .cp-slide .grid.grid-cols-2 > div > div,
+#katalog .ct-slide .grid.grid-cols-2 > div > div,
+#katalog .sf-slide .grid.grid-cols-2 > div > div,
+#katalog .if-slide .grid.grid-cols-2 > div > div,
+#katalog .ot-slide .grid.grid-cols-2 > div > div,
+#katalog .rb-slide .grid.grid-cols-2 > div > div {
+  text-align: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#katalog .cat-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .vp-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .cp-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .ct-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .sf-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .if-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .ot-slide .grid.grid-cols-3 > div > div:first-child,
+#katalog .rb-slide .grid.grid-cols-3 > div > div:first-child {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+}
+
+#katalog .cat-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .vp-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .cp-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .ct-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .sf-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .if-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .ot-slide .grid.grid-cols-3 > div > div:last-child,
+#katalog .rb-slide .grid.grid-cols-3 > div > div:last-child {
+  font-size: 13.8px !important;
+  font-weight: 800 !important;
+  line-height: 1.32 !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Replace remaining red badge backgrounds on slides -> navy */
+#katalog .cat-slide span.bg-\[\#D9231E\],
+#katalog .vp-slide span.bg-\[\#D9231E\],
+#katalog .cp-slide span.bg-\[\#D9231E\],
+#katalog .ct-slide span.bg-\[\#D9231E\],
+#katalog .sf-slide span.bg-\[\#D9231E\],
+#katalog .if-slide span.bg-\[\#D9231E\],
+#katalog .ot-slide span.bg-\[\#D9231E\],
+#katalog .rb-slide span.bg-\[\#D9231E\] {
+  background-color: #0D2554 !important;
+  color: #FFFFFF !important;
+}
