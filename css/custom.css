@@ -237,14 +237,16 @@ footer {
 
 /* === V35_FINAL_EXECUTIVE_POLISH === */
 
-/* 1. AUTO-SCALE 90% ON DESKTOP & CLEAN DESKTOP MODE ON MOBILE */
+/* 1. TRUE 100% SCALE ON DESKTOP & CLEAN ADAPTIVE FIT */
 @media (min-width: 1024px) {
   html:not(.fuji-mobile-desktop) {
-    zoom: 0.9;
+    zoom: 1 !important;
   }
 }
 html, body {
-  min-width: 1360px;
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
 }
 
 /* 2. HIDE ALL EDITING FEATURES COMPLETELY (PRODUCTION MODE) */
