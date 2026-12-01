@@ -56,7 +56,7 @@
   }
 })();
 </script>
-<title>Katalog Mesin Packaging FUJI - PT. Fuji Packaging Engineering Indonesia</title>
+<title>Katalog Mesin Packaging FUJI - PT. FUJI PACKAGING ENGINEERING INDONESIA</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script crossorigin="anonymous" src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
@@ -1785,7 +1785,10 @@ main section#katalog .cat-grid-slide.cat-card-selected button[id$="CategoryToggl
 }
 
 </style><style id="fujiScale100AndUniformHeadings">
-/* === TRUE 100% SCALE FIT & ZERO-WRAP PROTECTION ACROSS ALL SECTIONS === */
+/* === TRUE 100% SCALE FIT & STRICT ANTI-OVERFLOW ACROSS ALL SECTIONS & POP-UPS === */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 html, body {
   zoom: 1 !important;
   min-width: 0 !important;
@@ -1793,42 +1796,54 @@ html, body {
   overflow-x: clip !important;
 }
 
-/* Balanced container width so every section fits cleanly at 100% on 1280px-1920px screens */
+/* Balanced container width so every section fits cleanly inside viewport at 100% */
 header.glass-nav > div,
 main section > div.mx-auto,
 footer > div.mx-auto {
   width: 100% !important;
-  max-width: 1400px !important;
+  max-width: 1380px !important;
   padding-left: clamp(14px, 1.8vw, 28px) !important;
   padding-right: clamp(14px, 1.8vw, 28px) !important;
 }
 
-/* Prevent flex/grid children from overflowing or pushing siblings onto a second line */
-main section [class*="grid"] > * {
+/* Strict containment on all grid/flex children and cards so NOTHING ever crosses borders */
+main section [class*="grid"] > *,
+#machineModal [class*="grid"] > *,
+#industrySampleModal [class*="grid"] > * {
   min-width: 0;
+}
+.solid-navy-widget,
+.solid-emerald-widget,
+.solid-white-widget,
+.cat-grid-slide,
+.line-stage-card,
+.glass-card {
+  overflow: hidden !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
 }
 
 /* 1. HEADER & NAVBAR: Guaranteed single-row fit at 100% scale */
 header.glass-nav > div > div {
   height: 68px !important;
-  gap: 0.75rem !important;
+  gap: 0.7rem !important;
   flex-wrap: nowrap !important;
 }
 header.glass-nav a[href="#beranda"] img {
   height: 40px !important;
-  max-width: clamp(170px, 16vw, 240px) !important;
+  max-width: clamp(165px, 15.5vw, 235px) !important;
 }
 header.glass-nav nav {
   display: flex !important;
   align-items: center !important;
-  gap: clamp(0.4rem, 0.8vw, 0.85rem) !important;
+  gap: clamp(0.35rem, 0.75vw, 0.8rem) !important;
   flex-wrap: nowrap !important;
   flex-shrink: 1 !important;
   min-width: 0 !important;
 }
 header.glass-nav nav a {
-  font-size: clamp(12px, 0.92vw, 13.5px) !important;
-  padding: 0.44rem clamp(0.65rem, 0.95vw, 1rem) !important;
+  font-size: clamp(11.5px, 0.9vw, 13.5px) !important;
+  padding: 0.44rem clamp(0.6rem, 0.9vw, 0.95rem) !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
   line-height: 1.2 !important;
@@ -1850,14 +1865,18 @@ header.glass-nav [data-i18n="btn_cta_top"] {
   }
 }
 
-/* 2. HERO SECTION (#beranda): Clean 100% proportion, zero 2-line breaks on cards/buttons */
+/* 2. HERO SECTION (#beranda): Clean 100% proportion, zero outline overflow */
 #beranda h1,
 #beranda [data-i18n="hero_title"] {
-  font-size: clamp(26px, 2.5vw, 36px) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.015em !important;
   line-height: 1.18 !important;
 }
 #beranda [data-i18n="hero_subtitle"] {
-  font-size: clamp(13px, 1.02vw, 15px) !important;
+  font-size: clamp(13px, 1vw, 14.5px) !important;
   line-height: 1.45 !important;
 }
 [data-i18n="hero_desc"] {
@@ -1874,16 +1893,16 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 #beranda [data-i18n="v34_k1_lbl"],
 #beranda [data-i18n="v34_k2_lbl"],
 #beranda [data-i18n="v34_k3_lbl"] {
-  font-size: clamp(11px, 0.86vw, 12.5px) !important;
-  white-space: nowrap !important;
-  letter-spacing: 0.04em !important;
+  font-size: 11.5px !important;
+  white-space: normal !important;
+  letter-spacing: 0.03em !important;
   line-height: 1.3 !important;
 }
 #beranda [data-i18n="v34_k1_val"],
 #beranda [data-i18n="v34_k3_val"],
 #beranda [data-edit-id="ed_18"] {
-  font-size: clamp(15px, 1.2vw, 17.5px) !important;
-  white-space: nowrap !important;
+  font-size: 16px !important;
+  white-space: normal !important;
   line-height: 1.25 !important;
 }
 #beranda [data-i18n="v34_k1_sub"],
@@ -1893,26 +1912,34 @@ header.glass-nav [data-i18n="btn_cta_top"] {
   line-height: 1.38 !important;
 }
 #beranda [data-i18n="office_card_t"] {
-  font-size: clamp(12px, 0.92vw, 13.5px) !important;
-  white-space: nowrap !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
 }
-#beranda [data-i18n="v34_map_go"] {
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
+#beranda [data-i18n="v34_addr_clean"] {
   font-size: 11.5px !important;
+  line-height: 1.42 !important;
+  white-space: normal !important;
 }
 #beranda [data-i18n="v34_btn_sim"],
 #beranda [data-i18n="v34_btn_consult"] {
-  font-size: clamp(11.5px, 0.88vw, 13px) !important;
-  white-space: nowrap !important;
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  text-align: left !important;
 }
+/* 4 Principal Cards: Strictly inside outline, never overflows right edge */
 #beranda [data-i18n="hq1_t"],
 #beranda [data-i18n="hq2_t"],
 #beranda [data-i18n="hq3_t"],
 #beranda [data-i18n="hq4_t"] {
-  font-size: clamp(11.5px, 0.9vw, 13px) !important;
-  white-space: nowrap !important;
-  line-height: 1.3 !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  text-align: center !important;
+  max-width: 100% !important;
 }
 #beranda [data-i18n="hq1_d"],
 #beranda [data-i18n="hq2_d"],
@@ -1947,6 +1974,7 @@ header.glass-nav [data-i18n="btn_cta_top"] {
   font-size: 28px !important;
   line-height: 1.25 !important;
   white-space: normal !important;
+  overflow-wrap: break-word !important;
 }
 [data-i18n="sec3_sub"] {
   white-space: normal !important;
@@ -1955,9 +1983,9 @@ header.glass-nav [data-i18n="btn_cta_top"] {
   line-height: 1.6 !important;
 }
 
-/* 4. CATALOG, SIMULATOR, AUTOMATION LINE, COMPARE & CONTACT: CLEAN 100% FIT, NO BROKEN BUTTON/BADGE WRAPS */
+/* 4. CATALOG, SIMULATOR, AUTOMATION LINE, COMPARE & CONTACT: CLEAN 100% FIT */
 #katalog .cat-grid-slide h3 {
-  font-size: clamp(16px, 1.25vw, 18.5px) !important;
+  font-size: 17px !important;
   line-height: 1.28 !important;
 }
 #katalog .cat-grid-slide p {
@@ -1965,19 +1993,22 @@ header.glass-nav [data-i18n="btn_cta_top"] {
   line-height: 1.55 !important;
 }
 #katalog .cat-grid-slide button[id$="CategoryToggleBtn"] {
-  font-size: 13px !important;
-  white-space: nowrap !important;
-  padding: 0.55rem 0.95rem !important;
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  padding: 0.52rem 0.9rem !important;
 }
 #katalog [data-category-panel] button,
 #katalog [data-category-panel] .open-machine-btn {
-  white-space: nowrap !important;
-  font-size: 12.5px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  text-align: center !important;
 }
 #cek-produk .preset-btn {
-  white-space: nowrap !important;
   font-size: 12px !important;
-  padding: 0.4rem 0.72rem !important;
+  padding: 0.38rem 0.7rem !important;
+  line-height: 1.25 !important;
 }
 #cek-produk [data-i18n="sim_fc_pack_lbl"],
 #cek-produk [data-i18n="sim_fc_sec_lbl"],
@@ -1985,20 +2016,20 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 #cek-produk [data-i18n="out_hour"],
 #cek-produk [data-i18n="out_shift"],
 #cek-produk [data-i18n="out_util"] {
-  white-space: nowrap !important;
   font-size: 11px !important;
+  line-height: 1.25 !important;
 }
 #lini-otomasi #lineStageCards .line-stage-card {
   padding: 0.9rem !important;
 }
 #lini-otomasi #lineStageCards .line-stage-card h3,
 #lini-otomasi #lineStageCards .line-stage-card [data-i18n$="_t"] {
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   line-height: 1.3 !important;
 }
 #lini-otomasi #lineStageCards .line-stage-card p,
 #lini-otomasi #lineStageCards .line-stage-card [data-i18n$="_d"] {
-  font-size: 12.5px !important;
+  font-size: 12px !important;
   line-height: 1.5 !important;
 }
 #penawaran .intent-btn {
@@ -2006,30 +2037,61 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 }
 #penawaran .intent-btn [data-i18n$="_t"] {
   font-size: 13px !important;
-  white-space: nowrap !important;
+  line-height: 1.3 !important;
 }
 #penawaran .intent-btn [data-i18n$="_s"] {
   font-size: 11px !important;
-  white-space: nowrap !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
 }
-#penawaran [data-i18n="btn_send_wa"],
-#penawaran [data-i18n="btn_send_email"],
-#penawaran [data-i18n="btn_open_outlook"],
-#penawaran [data-i18n="btn_open_gmail"],
-#perbandingan [data-i18n="sv_btn_wa"],
-#perbandingan [data-i18n="sv_btn_rfq"],
-#perbandingan [data-i18n="cmp_swap"] {
-  white-space: nowrap !important;
+
+/* 5. POP-UP MODALS (#machineModal, #industrySampleModal): PROPORTIONAL 100% FIT */
+#machineModal > div {
+  max-width: min(96vw, 1340px) !important;
+  max-height: 92vh !important;
 }
-/* Section right-side badges stay single-line */
-[data-i18n="cat_group_count"],
-[data-i18n="ind_badge"],
-[data-i18n="line_badge"],
-[data-i18n="proc_badge"],
-[data-i18n="cmp_badge"],
-[data-i18n="sv_free"] {
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
+#modalMachineBadge {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+#modalMachineTitle {
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+}
+#machineModal .mtab-btn {
+  font-size: 12.5px !important;
+  padding: 0.45rem 0.85rem !important;
+  line-height: 1.25 !important;
+}
+#machineModal [data-i18n="modal_official"] {
+  font-size: 12px !important;
+}
+#machineModalBody {
+  padding: 1.25rem !important;
+  font-size: 13px !important;
+}
+#machineModalBody table th,
+#machineModalBody table td {
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+#machineModalBody h3,
+#machineModalBody h4 {
+  line-height: 1.3 !important;
+  overflow-wrap: break-word !important;
+}
+#machineModalBody p,
+#machineModalBody li {
+  font-size: 12.5px !important;
+  line-height: 1.52 !important;
+  overflow-wrap: break-word !important;
+}
+#industrySampleModal > div {
+  max-width: min(95vw, 1040px) !important;
+}
+#ismTitle {
+  font-size: 18px !important;
+  line-height: 1.3 !important;
 }
 </style>
 </head>
@@ -2054,7 +2116,7 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 </label>
 <label class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/15" title="Edit judul tab website">
 <span class="text-slate-300 font-semibold" data-i18n="ed_title">Judul:</span>
-<input class="bg-transparent text-white font-semibold w-36 sm:w-48 focus:outline-none border-b border-white/25 focus:border-[#FF4D47]" id="siteTitleInput" type="text" value="Katalog Mesin Packaging FUJI - PT. Fuji Packaging Engineering Indonesia"/>
+<input class="bg-transparent text-white font-semibold w-36 sm:w-48 focus:outline-none border-b border-white/25 focus:border-[#FF4D47]" id="siteTitleInput" type="text" value="Katalog Mesin Packaging FUJI - PT. FUJI PACKAGING ENGINEERING INDONESIA"/>
 </label>
 <div class="inline-flex items-center bg-white/10 rounded-lg border border-white/15 overflow-hidden" title="Perkecil / Perbesar teks yang sedang diklik">
 <button class="px-2 py-1.5 hover:bg-white/20 font-extrabold transition-colors" id="fontDecBtn" type="button">A-</button>
@@ -2178,17 +2240,17 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 <p class="text-white/95 text-sm sm:text-base leading-relaxed max-w-2xl" data-edit-id="ed_14" data-i18n="hero_desc" style="font-size: 13.5px !important; line-height: 1.58 !important; white-space: normal !important;">Berbasis di GIIC Deltamas, Cikarang, kami melayani konsultasi, negosiasi, pengadaan seluruh lini mesin pengemasan FUJI dari Jepang, <br/>serta dukungan teknis langsung oleh tim dan Service Engineer kami di Indonesia.</p>
 <div class="grid grid-cols-3 gap-3.5 pt-1">
 <a class="solid-navy-widget p-4 block text-white" href="#katalog">
-<div class="text-[11px] uppercase tracking-wider text-white/80 font-bold" data-edit-id="ed_11" data-i18n="v34_k1_lbl" style="font-size: 12.5px !important; line-height: 1.3 !important;">Portofolio Mesin Terpadu</div>
+<div class="text-[11px] uppercase tracking-wider text-white/80 font-bold" data-edit-id="ed_11" data-i18n="v34_k1_lbl" style="font-size: 11.5px !important; line-height: 1.3 !important;">Portofolio Mesin Terpadu</div>
 <div class="text-lg font-extrabold text-white tabular-nums mt-1" data-edit-id="ed_15" data-i18n="v34_k1_val">50+ Model</div>
 <div class="text-[11.5px] text-white/85 mt-0.5" data-edit-id="ed_16" data-i18n="v34_k1_sub">8 Kategori Pengemasan Industri</div>
 </a>
 <a class="solid-emerald-widget p-4 block text-white smooth-interactive" href="https://share.google/5rOYc9WHFu94w3ctu" rel="noopener noreferrer" target="_blank">
-<div class="text-[11px] uppercase tracking-wider text-white/85 font-bold" data-edit-id="ed_17" data-i18n="v34_k2_lbl" style="font-size: 12.5px !important; line-height: 1.3 !important;">Basis Operasional Indonesia</div>
+<div class="text-[11px] uppercase tracking-wider text-white/85 font-bold" data-edit-id="ed_17" data-i18n="v34_k2_lbl" style="font-size: 11.5px !important; line-height: 1.3 !important;">Basis Operasional Indonesia</div>
 <div class="text-lg font-extrabold text-white mt-1" data-edit-id="ed_18">Cikarang</div>
 <div class="text-[11.5px] text-white/90 mt-0.5" data-edit-id="ed_19" data-i18n="v34_k2_sub">GIIC Deltamas, Tim Service Engineer Resmi</div>
 </a>
 <a class="solid-white-widget p-4 block text-[#0D2554] smooth-interactive" href="#cek-produk">
-<div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold" data-edit-id="ed_20" data-i18n="v34_k3_lbl" style="font-size: 12.5px !important; line-height: 1.3 !important;">Evaluasi Teknis &amp; Uji Sampel</div>
+<div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold" data-edit-id="ed_20" data-i18n="v34_k3_lbl" style="font-size: 11.5px !important; line-height: 1.3 !important;">Evaluasi Teknis &amp; Uji Sampel</div>
 <div class="text-lg font-extrabold text-[#14532D] tabular-nums mt-1" data-edit-id="ed_21" data-i18n="v34_k3_val">Berbasis Spesifikasi</div>
 <div class="text-[11.5px] text-[#0D2554]/85 font-medium mt-0.5" data-edit-id="ed_22" data-i18n="v34_k3_sub">Analisis Dimensi, Material Film &amp; Kapasitas Lini</div>
 </a>
@@ -2202,8 +2264,7 @@ header.glass-nav [data-i18n="btn_cta_top"] {
 </div>
 <a class="block bg-white text-[#0D2554] px-3.5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors" href="https://share.google/5rOYc9WHFu94w3ctu" rel="noopener noreferrer" target="_blank">
 <div class="flex items-center justify-between gap-2">
-<div class="text-sm font-extrabold text-[#0D2554]" data-edit-id="ed_25" data-i18n="office_card_t" data-user-edited="1" style="font-size: 16px !important;">Kantor Operasional &amp; Workshop GIIC Deltamas</div>
-<span class="text-[11px] font-bold text-[#0D2554] shrink-0" data-edit-id="ed_23" data-i18n="v34_map_go">Lokasi Peta</span>
+<div class="text-sm font-extrabold text-[#0D2554] leading-snug" data-edit-id="ed_25" data-i18n="office_card_t" style="font-size: 13.5px !important; line-height: 1.35 !important;">Kantor Operasional &amp; Workshop GIIC Deltamas</div>
 </div>
 <p class="text-[11.5px] mt-0.5 text-slate-600" data-edit-id="ed_24" data-i18n="v34_addr_clean">Rental Factory Blok B/2A, GIIC Deltamas, Cikarang Pusat, Bekasi, Jawa Barat.</p>
 </a>
@@ -13952,11 +14013,11 @@ function applyLanguage() {
 const dict = I18N[state.lang] || I18N.id;
 document.documentElement.lang = state.lang === 'jp' ? 'ja' : state.lang;
 const TITLE_I18N = {
-id: 'Katalog Mesin Packaging FUJI - PT. Fuji Packaging Engineering Indonesia',
-en: 'FUJI Packaging Machine Catalog - PT. Fuji Packaging Engineering Indonesia',
-jp: 'FUJI 包装機カタログ - PT. Fuji Packaging Engineering Indonesia',
-zh: 'FUJI 包装机产品目录 - PT. Fuji Packaging Engineering Indonesia',
-ko: 'FUJI 포장기 카탈로그 - PT. Fuji Packaging Engineering Indonesia'
+id: 'Katalog Mesin Packaging FUJI - PT. FUJI PACKAGING ENGINEERING INDONESIA',
+en: 'FUJI Packaging Machine Catalog - PT. FUJI PACKAGING ENGINEERING INDONESIA',
+jp: 'FUJI 包装機カタログ - PT. FUJI PACKAGING ENGINEERING INDONESIA',
+zh: 'FUJI 包装机产品目录 - PT. FUJI PACKAGING ENGINEERING INDONESIA',
+ko: 'FUJI 포장기 카탈로그 - PT. FUJI PACKAGING ENGINEERING INDONESIA'
 };
 document.title = TITLE_I18N[state.lang] || TITLE_I18N.id;
 if (!window.__ID_DOM_SNAP) {
@@ -18797,7 +18858,7 @@ if (typeof I18N !== 'undefined') {
 </script>
 <script id="fujiStrictLanguageLockV35">
 (function() {
-  const PATCH = {"en": {"cat_hp_models_badge": "10 Machine Models", "cat_hp_title": "Horizontal Pillow Packaging Machines", "cat_hp_open": "View 10 Machine Models", "pt_bento": "Bento Boxes", "pt_sidedish": "Side Dishes", "pt_dryfood": "Dry Foods", "pt_peshrink": "PE Shrink Film", "card_fw3451an_desc": "Polyethylene shrink film wrapping machine for center wrapping bento boxes, side dishes, and dry foods, featuring a belt-type dispenser and rotary or box-motion end seal options.", "btn_open_fw3451an": "View Specs & Options", "pt_seafood": "Seafood & Surimi", "pt_freshfish": "Fresh Fish & Sashimi", "pt_meat_tray": "Meat & Tray Foods", "pt_softshrink": "Soft Shrink Film", "card_fw3462_desc": "3-way shrink wrapping machine using soft shrink film without pinholes for smooth, even shrinking. Equipped with a belt-type dispenser and available in a wide (W) variant.", "kpi_maxh_lbl": "Max Height", "btn_open_fw3462": "View Specs & Tray", "pt_sweetbread": "Sweet Bread", "pt_snackbread": "Snack Bread", "pt_breadrolls": "Bread Rolls", "pt_steamedbuns": "Steamed Buns", "card_fpw3410b_desc": "AC servo-driven FPW series horizontal pillow wrapper with precision belt conveyor control. Tool-free removable dispenser belt speeds up daily bakery sanitation.", "btn_open_fpw3410b": "View Specs & Options", "pt_stacking": "Stacked Products", "pt_frozen": "Frozen / Ice Products", "pt_icedfood": "Frozen Noodles & Ice Cream", "pt_bucket": "Bucket Type", "card_fw280_desc": "Intermittent horizontal pillow packaging machine engineered for products difficult to run on continuous wrappers, including stacked items prone to tipping and slippery frozen foods.", "kpi_bagw_lbl": "Bag Width", "btn_open_fw280": "View Specs & Bucket", "badge_cx_4models": "4 Official Models", "pt_sweets": "Sweets & Snacks", "pt_noodles": "Noodles & Frozen", "pt_industrial": "Stationery & Industrial", "card_cx_desc": "Cost-effective horizontal pillow wrapper with FUJI engineering, rigid frame, intuitive HMI, hygienic stainless steel covers, and Rotary or Box-Motion end seal options.", "kpi_seal_lbl": "End Seal", "btn_open_cx": "View 4 Models & Specs", "pt_fruits": "Fresh Fruits", "pt_veggies": "Fresh Vegetables", "pt_agri": "Agricultural Produce", "pt_belt_infeed": "Belt Infeed", "card_vx_desc": "Flexible 3-seal pillow packaging system for diverse sizes of fresh fruits and vegetables with energy-saving fin-seal technology and a gentle belt infeed conveyor.", "kpi_size_lbl": "Max Product", "btn_open_vx": "View Specs & Belt Infeed", "lbl_cat": "Machine Category:", "sim_film_cost_hint": "Edit roll price to auto-calculate film cost", "sim_fc_pack_lbl": "Per Pack", "sim_fc_pack_sub": "per pack", "sim_fc_sec_lbl": "Per Second", "sim_fc_hr_lbl": "Per Hour", "hq_title": "FUJI MACHINERY CO., LTD. - Nagoya, Japan (Est. 1946)", "val_up_60ppm": "Up to 60 packs/min", "val_up_120ppm": "Up to 120 packs/min", "val_up_10ppm": "Up to 10 packs/min", "badge_fw6600": "30 Case Memory - 20 cases/min", "badge_fc65": "Blank Sheet - Max 40 cases/min", "val_25_50pm": "25 - 50 packs/min", "val_up_35pm": "Up to 35 packs/min", "badge_fw3461": "100 packs/min - Sanitary", "card_fw3461_desc": "High-speed horizontal stretch packaging machine (20–100 packs/min) employing a main servo motor, full sanitary design, and belt-type dispenser.", "val_20_100pm": "20 - 100 packs/min", "card_fw3461jra_desc": "Space-saving horizontal stretch packaging machine (15–55 packs/min) with main servo motor and belt-type dispenser, ideal for kamaboko, crab sticks, dressed meat, and side dishes.", "val_15_55pm": "15 - 55 packs/min", "badge_fw30a": "Up to 30 packs/min", "badge_fw30asw": "Up to 60 packs/min", "badge_fw39": "Up to 42 packs/min", "card_fw39_desc": "Triangular sandwich wrapping machine using pre-made bags that automates folding and sealing the bag opening up to 42 packs/min (compact FW32 also available).", "badge_fw700n": "Up to 100 bags/min", "badge_fp20": "Up to 24 packs/min", "card_fp20_desc": "Shiitake mushroom tray wrapping machine up to 24 packs/min (tray 160x100x20 to 185x130x20 mm) with optional labeler attachment.", "card_n7500iiib_desc": "Registers 250 cosmetic box sizes and automatically switches size in 1-50 seconds by entering the preset number (13-15 units/min).", "badge_fw110": "Up to 40 packs/min", "badge_fmc100": "Up to 350 items/min", "badge_fr502": "Up to 4 Pallets - 30 kg", "fr502_val_pallet": "Up to 4 Pallets", "lbl_s": "Target Speed (packs/min)", "sim_cmp_old": "Compare Existing Line (packs/min)", "sim_fw": "Estimated Film Width", "sim_roi_lbl": "Estimated Payback Period (ROI)", "sim_util_lbl": "Estimated Factory Utility Requirements", "ind6_d": "Luxury diamond-fold overwrapping with 250 preset box sizes, retail display cartoners, 350 items/min linear counters, and multi-pallet robots."}, "jp": {"sim_film_cost_hint": "ロール価格を変更すると自動計算されます", "sim_fc_pack_lbl": "1袋あたり", "sim_fc_pack_sub": "1袋あたり", "sim_fc_sec_lbl": "1秒あたり", "sim_fc_hr_lbl": "1時間あたり", "val_up_60ppm": "最大 60 袋/分", "val_up_120ppm": "最大 120 袋/分", "val_up_10ppm": "最大 10 袋/分", "lbl_s": "目標能力 (袋/分)", "sim_cmp_old": "既存機との速度比較 (袋/分)"}, "zh": {"sim_film_cost_hint": "修改卷膜单价即可自动计算成本", "sim_fc_pack_lbl": "每包成本", "sim_fc_pack_sub": "每包", "sim_fc_sec_lbl": "每秒成本", "sim_fc_hr_lbl": "每小时成本", "lbl_s": "目标速度 (包/分)", "sim_cmp_old": "对比现有旧机 (包/分)"}, "ko": {"sim_film_cost_hint": "롤 단가를 변경하면 자동으로 계산됩니다", "sim_fc_pack_lbl": "팩당 비용", "sim_fc_pack_sub": "팩당", "sim_fc_sec_lbl": "초당 비용", "sim_fc_hr_lbl": "시간당 비용", "val_up_60ppm": "최대 60 팩/분", "val_up_120ppm": "최대 120 팩/분", "val_up_10ppm": "최대 10 팩/분", "lbl_s": "목표 속도 (팩/분)", "sim_cmp_old": "기존 설비 비교 (팩/분)"}};
+  const PATCH = {"id": {"hero_title": "PT. FUJI PACKAGING ENGINEERING INDONESIA"}, "en": {"hero_title": "PT. FUJI PACKAGING ENGINEERING INDONESIA", "cat_hp_models_badge": "10 Machine Models", "cat_hp_title": "Horizontal Pillow Packaging Machines", "cat_hp_open": "View 10 Machine Models", "pt_bento": "Bento Boxes", "pt_sidedish": "Side Dishes", "pt_dryfood": "Dry Foods", "pt_peshrink": "PE Shrink Film", "card_fw3451an_desc": "Polyethylene shrink film wrapping machine for center wrapping bento boxes, side dishes, and dry foods, featuring a belt-type dispenser and rotary or box-motion end seal options.", "btn_open_fw3451an": "View Specs & Options", "pt_seafood": "Seafood & Surimi", "pt_freshfish": "Fresh Fish & Sashimi", "pt_meat_tray": "Meat & Tray Foods", "pt_softshrink": "Soft Shrink Film", "card_fw3462_desc": "3-way shrink wrapping machine using soft shrink film without pinholes for smooth, even shrinking. Equipped with a belt-type dispenser and available in a wide (W) variant.", "kpi_maxh_lbl": "Max Height", "btn_open_fw3462": "View Specs & Tray", "pt_sweetbread": "Sweet Bread", "pt_snackbread": "Snack Bread", "pt_breadrolls": "Bread Rolls", "pt_steamedbuns": "Steamed Buns", "card_fpw3410b_desc": "AC servo-driven FPW series horizontal pillow wrapper with precision belt conveyor control. Tool-free removable dispenser belt speeds up daily bakery sanitation.", "btn_open_fpw3410b": "View Specs & Options", "pt_stacking": "Stacked Products", "pt_frozen": "Frozen / Ice Products", "pt_icedfood": "Frozen Noodles & Ice Cream", "pt_bucket": "Bucket Type", "card_fw280_desc": "Intermittent horizontal pillow packaging machine engineered for products difficult to run on continuous wrappers, including stacked items prone to tipping and slippery frozen foods.", "kpi_bagw_lbl": "Bag Width", "btn_open_fw280": "View Specs & Bucket", "badge_cx_4models": "4 Official Models", "pt_sweets": "Sweets & Snacks", "pt_noodles": "Noodles & Frozen", "pt_industrial": "Stationery & Industrial", "card_cx_desc": "Cost-effective horizontal pillow wrapper with FUJI engineering, rigid frame, intuitive HMI, hygienic stainless steel covers, and Rotary or Box-Motion end seal options.", "kpi_seal_lbl": "End Seal", "btn_open_cx": "View 4 Models & Specs", "pt_fruits": "Fresh Fruits", "pt_veggies": "Fresh Vegetables", "pt_agri": "Agricultural Produce", "pt_belt_infeed": "Belt Infeed", "card_vx_desc": "Flexible 3-seal pillow packaging system for diverse sizes of fresh fruits and vegetables with energy-saving fin-seal technology and a gentle belt infeed conveyor.", "kpi_size_lbl": "Max Product", "btn_open_vx": "View Specs & Belt Infeed", "lbl_cat": "Machine Category:", "sim_film_cost_hint": "Edit roll price to auto-calculate film cost", "sim_fc_pack_lbl": "Per Pack", "sim_fc_pack_sub": "per pack", "sim_fc_sec_lbl": "Per Second", "sim_fc_hr_lbl": "Per Hour", "hq_title": "FUJI MACHINERY CO., LTD. - Nagoya, Japan (Est. 1946)", "val_up_60ppm": "Up to 60 packs/min", "val_up_120ppm": "Up to 120 packs/min", "val_up_10ppm": "Up to 10 packs/min", "badge_fw6600": "30 Case Memory - 20 cases/min", "badge_fc65": "Blank Sheet - Max 40 cases/min", "val_25_50pm": "25 - 50 packs/min", "val_up_35pm": "Up to 35 packs/min", "badge_fw3461": "100 packs/min - Sanitary", "card_fw3461_desc": "High-speed horizontal stretch packaging machine (20–100 packs/min) employing a main servo motor, full sanitary design, and belt-type dispenser.", "val_20_100pm": "20 - 100 packs/min", "card_fw3461jra_desc": "Space-saving horizontal stretch packaging machine (15–55 packs/min) with main servo motor and belt-type dispenser, ideal for kamaboko, crab sticks, dressed meat, and side dishes.", "val_15_55pm": "15 - 55 packs/min", "badge_fw30a": "Up to 30 packs/min", "badge_fw30asw": "Up to 60 packs/min", "badge_fw39": "Up to 42 packs/min", "card_fw39_desc": "Triangular sandwich wrapping machine using pre-made bags that automates folding and sealing the bag opening up to 42 packs/min (compact FW32 also available).", "badge_fw700n": "Up to 100 bags/min", "badge_fp20": "Up to 24 packs/min", "card_fp20_desc": "Shiitake mushroom tray wrapping machine up to 24 packs/min (tray 160x100x20 to 185x130x20 mm) with optional labeler attachment.", "card_n7500iiib_desc": "Registers 250 cosmetic box sizes and automatically switches size in 1-50 seconds by entering the preset number (13-15 units/min).", "badge_fw110": "Up to 40 packs/min", "badge_fmc100": "Up to 350 items/min", "badge_fr502": "Up to 4 Pallets - 30 kg", "fr502_val_pallet": "Up to 4 Pallets", "lbl_s": "Target Speed (packs/min)", "sim_cmp_old": "Compare Existing Line (packs/min)", "sim_fw": "Estimated Film Width", "sim_roi_lbl": "Estimated Payback Period (ROI)", "sim_util_lbl": "Estimated Factory Utility Requirements", "ind6_d": "Luxury diamond-fold overwrapping with 250 preset box sizes, retail display cartoners, 350 items/min linear counters, and multi-pallet robots."}, "jp": {"hero_title": "PT. FUJI PACKAGING ENGINEERING INDONESIA", "sim_film_cost_hint": "ロール価格を変更すると自動計算されます", "sim_fc_pack_lbl": "1袋あたり", "sim_fc_pack_sub": "1袋あたり", "sim_fc_sec_lbl": "1秒あたり", "sim_fc_hr_lbl": "1時間あたり", "val_up_60ppm": "最大 60 袋/分", "val_up_120ppm": "最大 120 袋/分", "val_up_10ppm": "最大 10 袋/分", "lbl_s": "目標能力 (袋/分)", "sim_cmp_old": "既存機との速度比較 (袋/分)"}, "zh": {"hero_title": "PT. FUJI PACKAGING ENGINEERING INDONESIA", "sim_film_cost_hint": "修改卷膜单价即可自动计算成本", "sim_fc_pack_lbl": "每包成本", "sim_fc_pack_sub": "每包", "sim_fc_sec_lbl": "每秒成本", "sim_fc_hr_lbl": "每小时成本", "lbl_s": "目标速度 (包/分)", "sim_cmp_old": "对比现有旧机 (包/分)"}, "ko": {"hero_title": "PT. FUJI PACKAGING ENGINEERING INDONESIA", "sim_film_cost_hint": "롤 단가를 변경하면 자동으로 계산됩니다", "sim_fc_pack_lbl": "팩당 비용", "sim_fc_pack_sub": "팩당", "sim_fc_sec_lbl": "초당 비용", "sim_fc_hr_lbl": "시간당 비용", "val_up_60ppm": "최대 60 팩/분", "val_up_120ppm": "최대 120 팩/분", "val_up_10ppm": "최대 10 팩/분", "lbl_s": "목표 속도 (팩/분)", "sim_cmp_old": "기존 설비 비교 (팩/분)"}};
   const LANGS = ['id', 'en', 'jp', 'zh', 'ko'];
 
   if (typeof I18N !== 'undefined') {
